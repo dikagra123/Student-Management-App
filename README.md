@@ -143,7 +143,7 @@ Each subject is evaluated out of 100 marks.
 | 40–59 | D |
 | Below 40 | F |
 
-*Late attendance is counted as attended.*
+👩‍💻 Author
 
-## 🗄️ Database
+Diksha Agrawal
 
