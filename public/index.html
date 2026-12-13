@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><span>🎓</span> EduTrack</div>
+    <nav>
+      <button type="button" data-tab="dashboard">📊 Dashboard</button>
+      <button type="button" data-tab="students">👩‍🎓 Students</button>
+      <button type="button" data-tab="attendance">🗓️ Attendance</button>
+      <button type="button" data-tab="marks">📝 Marks</button>
+    </nav>
+    <div class="side-actions">
+      <button type="button" id="theme">🌙 Dark mode</button>
+      <button type="button" id="logout">Log out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Student Management System</h1>
+      <p>Records, attendance and marks in one place</p>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <div class="cards" id="stats"></div>
+      <div class="grid">
+        <div><h3>Students by department</h3><div id="deptChart"></div></div>
+        <div><h3>Average marks by subject</h3><div id="subjectChart"></div></div>
+        <div><h3>Grades</h3><div id="gradeChart"></div></div>
+        <div><h3>Recent registrations</h3><ul id="recent"></ul></div>
+        <div><h3>Attendance below 75%</h3><ul id="shortage"></ul></div>
+      </div>
+    </section>
+
+    <!-- Students -->
+    <section id="students" hidden>
+      <form id="studentForm">
+        <input id="roll" placeholder="Roll number *" required>
+        <input id="name" placeholder="Name *" required>
+        <input id="email" type="email" placeholder="Email">
+        <input id="phone" placeholder="Phone (10 digits)" pattern="\d{10}">
+        <input id="branch" placeholder="Department *" required>
+        <input id="course" placeholder="Course (e.g. B.Tech)">
+        <input id="year" type="number" min="1" max="5" placeholder="Year">
+        <input id="semester" type="number" min="1" max="10" placeholder="Semester">
+        <input id="section" placeholder="Section">
+        <input id="cgpa" type="number" min="0" max="10" step="0.01" placeholder="CGPA *" required>
+        <select id="status"><option>Active</option><option>Inactive</option></select>
+        <input id="address" placeholder="Address">
+        <label class="photo">Photo <input id="photoInput" type="file" accept="image/*"></label>
+        <button type="submit" id="saveBtn">Add Student</button>
+        <button type="button" id="cancelBtn" class="secondary">Clear</button>
+      </form>
+
+      <input id="search" placeholder="Search by name, roll number or email">
+      <div class="tools">
+        <select id="deptFilter"><option value="">All departments</option></select>
+        <select id="yearFilter"><option value="">All years</option></select>
+        <select id="sectionFilter"><option value="">All sections</option></select>
+        <input id="minCgpa" type="number" min="0" max="10" step="0.1" placeholder="Minimum CGPA">
+        <select id="sort">
+          <option value="roll">Sort by roll number</option>
+          <option value="name">Sort by name</option>
+          <option value="cgpa">Sort by CGPA (high to low)</option>
+        </select>
+        <button type="button" id="download">Download CSV</button>
+      </div>
+      <p id="count"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Photo</th><th>Roll No.</th><th>Name</th><th>Department</th><th>CGPA</th><th>Actions</th></tr></thead>
+          <tbody id="studentList"></tbody>
+        </table>
+      </div>
+      <div class="pages">
+        <button type="button" id="prev">Previous</button>
+        <span id="pageInfo"></span>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="attendance" hidden>
+      <h3>Mark daily attendance</h3>
+      <div class="tools">
+        <input id="attDate" type="date">
+        <button type="button" id="saveAttendance">Save attendance</button>
+      </div>
+      <div class="table-wrap scroll">
+        <table>
+          <thead><tr><th>Roll No.</th><th>Name</th><th>Status</th></tr></thead>
+          <tbody id="attList"></tbody>
+        </table>
+      </div>
+
+      <h3>Monthly report</h3>
+      <div class="tools"><input id="attMonth" type="month"></div>
+      <div class="table-wrap scroll">
+        <table>
+          <thead><tr><th>Roll No.</th><th>Name</th><th>Present</th><th>Late</th><th>Absent</th><th>Attendance</th></tr></thead>
+          <tbody id="reportList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Marks -->
+    <section id="marks" hidden>
+      <div class="tools"><select id="markStudent"></select></div>
+      <form id="markForm">
+        <input id="mSemester" type="number" min="1" max="10" placeholder="Semester" required>
+        <input id="mSubject" placeholder="Subject" required>
+        <input id="mInternal" type="number" min="0" max="30" step="0.5" placeholder="Internal (out of 30)" required>
+        <input id="mAssignment" type="number" min="0" max="20" step="0.5" placeholder="Assignment (out of 20)" required>
+        <input id="mExam" type="number" min="0" max="50" step="0.5" placeholder="Semester exam (out of 50)" required>
+        <button type="submit">Save marks</button>
+      </form>
+
+      <div id="reportCard">
+        <h3 id="cardTitle">Report card</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sem</th><th>Subject</th><th>Internal</th><th>Assignment</th><th>Exam</th><th>Total</th><th>Grade</th><th class="no-print">Action</th></tr></thead>
+            <tbody id="markList"></tbody>
+          </table>
+        </div>
+        <p id="overall"></p>
+      </div>
+      <button type="button" id="print">Print / Save as PDF</button>
+    </section>
+  </main>
+
+  <dialog id="details">
+    <div id="detailsBody"></div>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/marks.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
