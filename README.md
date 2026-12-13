@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Student Management System
 
 A web app to add, view, search, edit and delete student records.
@@ -229,4 +229,3 @@ Each subject is evaluated out of 100 marks.
 
 Diksha Agrawal
 
->>>>>>> c11c7a0bd9f6adda1f608809ce14f8c344c549b7
