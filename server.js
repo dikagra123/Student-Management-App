@@ -50,8 +50,26 @@ app.use((err, req, res, next) => {
 
 
 const PORT = process.env.PORT || 3000;
-const DB = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/studentdb";
+
+const DB = process.env.MONGODB_URI;
+
+if (!DB) {
+    console.error("ERROR: MONGODB_URI is missing!");
+    process.exit(1);
+}
+
+console.log("MongoDB URI configured:", !!process.env.MONGODB_URI);
+console.log("Using MongoDB Atlas connection");
 
 mongoose.connect(DB)
-  .then(() => app.listen(PORT, () => console.log(`Connected. Open http://localhost:${PORT}`)))
-  .catch(err => console.log("Could not connect to MongoDB:", err.message));
+    .then(() => {
+        console.log("MongoDB Atlas connected successfully!");
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    })
+    .catch(err => {
+        console.error("MongoDB connection failed:", err.message);
+        process.exit(1);
+    });
