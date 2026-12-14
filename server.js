@@ -16,7 +16,6 @@ app.use(session({
   cookie: { sameSite: "lax", maxAge: 60 * 60 * 1000 } // 1 hour
 }));
 
-.
 const ADMIN_USER = process.env.ADMIN_USER || "admin";
 const ADMIN_HASH = bcrypt.hashSync(process.env.ADMIN_PASSWORD || "admin123", 10);
 
